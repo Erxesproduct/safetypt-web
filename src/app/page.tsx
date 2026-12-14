@@ -1,12 +1,19 @@
 import Link from 'next/link';
 import {
   ArrowRight,
+  Building2,
   CheckCircle2,
+  Clock,
+  Facebook,
+  MapPin,
   Percent,
+  Phone,
+  ReceiptText,
   ShieldCheck,
   Truck,
 } from 'lucide-react';
 import { ProductCarouselSection } from '@/components/ProductCarouselSection';
+import { BRAND } from '@/data/brand';
 import { CATEGORIES, getDiscountPercent, PRODUCTS } from '@/data/catalog';
 import { formatMNT } from '@/lib/erxes';
 
@@ -15,10 +22,6 @@ export default function HomePage() {
   const discountedProducts = PRODUCTS.filter(
     (p) => getDiscountPercent(p) !== null,
   );
-  const ppeProducts = PRODUCTS.filter((p) => p.categoryIds.includes('ppe')).slice(0, 15);
-  const workwearAndFire = PRODUCTS.filter(
-    (p) => p.categoryIds.includes('workwear') || p.categoryIds.includes('fire-safety'),
-  ).slice(0, 15);
   const categoryCards = CATEGORIES.filter((c) => c.id !== 'all');
   const heroShowcase = featuredProducts.slice(0, 4);
 
@@ -36,7 +39,7 @@ export default function HomePage() {
               <span>ХАБЭА-н хэрэгслийн төрөлжсөн дэлгүүр · Саппоро Гурвалжин-1</span>
             </div>
 
-            <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl">
+            <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-5xl">
               Хөдөлмөрийн аюулгүй байдлын{' '}
               <span className="bg-gradient-to-r from-orange-400 via-amber-300 to-orange-400 bg-clip-text text-transparent">
                 найдвартай хамгаалалт
@@ -200,27 +203,112 @@ export default function HomePage() {
         variant="featured"
       />
 
-      {/* PPE Highlights Carousel */}
-      <ProductCarouselSection
-        title="Хамгаалах хэрэгсэл (PPE)"
-        subtitle="Толгой, нүд, амьсгал, сонсгол, гар, хөл болон гагнуурчны хамгаалалт"
-        badgeText="PPE · 162"
-        viewAllHref="/products?category=ppe"
-        viewAllLabel="Бүх хамгаалах хэрэгсэл →"
-        products={ppeProducts}
-        variant="featured"
-      />
+      {/* Why safetyPT + B2B Supply & Showroom Section */}
+      <section className="grid gap-5 lg:grid-cols-12">
+        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          <div className="rounded-3xl border border-white/80 bg-white/90 p-5 shadow-sm backdrop-blur-sm">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+              <Truck className="h-5 w-5" />
+            </div>
+            <h3 className="mt-3.5 font-display text-base font-bold text-slate-950">
+              Хот болон орон нутгийн хүргэлт
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Улаанбаатар хот дотор 24–48 цагт 8,000₮-өөр хүргэнэ. Орон нутгийн
+              унаанд найдвартай тавьж өгнө.
+            </p>
+          </div>
 
-      {/* Workwear & Fire Safety Carousel */}
-      <ProductCarouselSection
-        title="Ажлын хувцас & Гал унтраах багаж"
-        subtitle="Өвөл зуны ажлын хослол, куртик, хантааз болон гал унтраах анхан шатны хэрэгсэл"
-        badgeText="Workwear & Fire"
-        viewAllHref="/products?category=workwear"
-        viewAllLabel="Бүгдийг үзэх →"
-        products={workwearAndFire}
-        variant="featured"
-      />
+          <div className="rounded-3xl border border-white/80 bg-white/90 p-5 shadow-sm backdrop-blur-sm">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+              <Building2 className="h-5 w-5" />
+            </div>
+            <h3 className="mt-3.5 font-display text-base font-bold text-slate-950">
+              Байгууллагын бөөний нийлүүлэлт
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Барилга, уул уурхай, үйлдвэрлэлийн байгууллагуудад гэрээ болон
+              нэхэмжлэхээр бөөнөөр нийлүүлнэ.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-white/80 bg-white/90 p-5 shadow-sm backdrop-blur-sm">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+              <ReceiptText className="h-5 w-5" />
+            </div>
+            <h3 className="mt-3.5 font-display text-base font-bold text-slate-950">
+              QPay төлбөр & eBarimt баримт
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              Бүх банкны апп-аар шууд төлөөд хувь хүн болон байгууллагын НӨАТ-тэй
+              цахим баримтаа шууд авна.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-white/80 bg-white/90 p-5 shadow-sm backdrop-blur-sm">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">
+              <ShieldCheck className="h-5 w-5" />
+            </div>
+            <h3 className="mt-3.5 font-display text-base font-bold text-slate-950">
+              Стандартын шаардлага хангасан
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              ANSI, CE, EN стандартын хамгаалах дуулга, бээлий, нүдний шил, гал
+              унтраах багаж баталгаат сонголттой.
+            </p>
+          </div>
+        </div>
+
+        {/* Store Location & Direct Contact Card */}
+        <div className="hero-grid-bg flex flex-col justify-between rounded-3xl border border-slate-800/80 p-6 text-white shadow-xl sm:p-8 lg:col-span-5">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-400/40 bg-orange-500/15 px-3 py-1 text-[11px] font-bold text-orange-300">
+              <MapPin className="h-3.5 w-3.5" />
+              <span>Дэлгүүрийн хаяг & Холбоо барих</span>
+            </span>
+
+            <h2 className="mt-4 font-display text-2xl font-bold leading-snug">
+              Саппоро Гурвалжин-1 төв, 19-р лангуу
+            </h2>
+
+            <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
+              {BRAND.address}
+            </p>
+
+            <div className="mt-5 space-y-2.5 border-t border-white/10 pt-4 text-xs text-slate-200">
+              <div className="flex items-center gap-2.5">
+                <Clock className="h-4 w-4 shrink-0 text-orange-400" />
+                <span>{BRAND.workingHours}</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 shrink-0 text-orange-400" />
+                <a href={`tel:${BRAND.phoneRaw}`} className="font-bold hover:text-orange-300">
+                  {BRAND.phone}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <a
+              href={`tel:${BRAND.phoneRaw}`}
+              className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-orange-400"
+            >
+              <Phone className="h-3.5 w-3.5" />
+              <span>Утсаар холбогдох</span>
+            </a>
+            <a
+              href={BRAND.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:border-orange-400 hover:bg-white/15"
+            >
+              <Facebook className="h-3.5 w-3.5 text-orange-300" />
+              <span>Facebook чат</span>
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
