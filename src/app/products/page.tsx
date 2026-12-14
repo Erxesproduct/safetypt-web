@@ -11,7 +11,7 @@ import {
   type CategoryId,
 } from '@/data/catalog';
 
-const PAGE_SIZE = 25;
+const PAGE_SIZE = 40;
 
 function ProductsContent() {
   const searchParams = useSearchParams();
@@ -48,7 +48,9 @@ function ProductsContent() {
       accessories: 0,
     };
     for (const p of PRODUCTS) {
-      counts[p.categoryId] += 1;
+      for (const cid of p.categoryIds) {
+        counts[cid] += 1;
+      }
     }
     return counts;
   }, []);
@@ -64,7 +66,7 @@ function ProductsContent() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = PRODUCTS.filter((p) => {
-      if (categoryId !== 'all' && p.categoryId !== categoryId) return false;
+      if (categoryId !== 'all' && !p.categoryIds.includes(categoryId)) return false;
       if (onlyDiscounted && getDiscountPercent(p) === null) return false;
       if (!q) return true;
       return (
@@ -91,7 +93,7 @@ function ProductsContent() {
 
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 lg:px-10">
-      <div className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
+      <div className="rounded-3xl border border-white/80 bg-white/90 p-5 shadow-sm backdrop-blur-sm sm:p-6">
         <div className="grid gap-4 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <div className="flex flex-wrap items-center gap-2.5">
@@ -215,7 +217,7 @@ function ProductsContent() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-10 text-center">
+        <div className="mt-8 rounded-3xl border border-slate-200 bg-white/90 p-10 text-center">
           <p className="text-sm font-bold text-slate-950">
             Хайлтад тохирох бүтээгдэхүүн олдсонгүй
           </p>
@@ -241,13 +243,20 @@ function ProductsContent() {
           </div>
 
           {hasMore && (
-            <div className="mt-8 flex justify-center">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
                 className="cursor-pointer rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-xs font-bold text-slate-900 shadow-xs transition-colors hover:border-slate-900 hover:bg-slate-900 hover:text-white"
               >
                 Цааш үзэх ({visibleProducts.length} / {filtered.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setVisibleCount(filtered.length)}
+                className="cursor-pointer rounded-xl bg-orange-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-orange-700"
+              >
+                Бүгдийг харуулах ({filtered.length})
               </button>
             </div>
           )}

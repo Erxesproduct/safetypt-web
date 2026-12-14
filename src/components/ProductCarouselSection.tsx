@@ -41,10 +41,10 @@ export function ProductCarouselSection({
 
   return (
     <section
-      className={`relative rounded-3xl border p-5 shadow-xs sm:p-6 ${
+      className={`relative rounded-3xl border p-5 shadow-sm backdrop-blur-sm sm:p-6 ${
         isDiscounted
-          ? 'border-rose-200/80 bg-gradient-to-b from-rose-50/50 to-white'
-          : 'border-slate-200/90 bg-white'
+          ? 'border-rose-200/80 bg-gradient-to-br from-rose-50/90 via-white/95 to-orange-50/60'
+          : 'border-white/80 bg-white/88'
       }`}
     >
       <div className="flex flex-wrap items-end justify-between gap-3">

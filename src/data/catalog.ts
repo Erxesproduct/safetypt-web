@@ -23,6 +23,7 @@ export interface Product {
   brand: string;
   series: string;
   categoryId: Exclude<CategoryId, 'all'>;
+  categoryIds: Exclude<CategoryId, 'all'>[];
   priceMnt: number;
   originalPriceMnt?: number;
   badge: string;
@@ -55,7 +56,7 @@ export const CATEGORIES: Category[] = [
     "shortName": "Ажлын хувцас",
     "badgeLabel": "WORKWEAR",
     "description": "Өвөл зуны хослол, хавар намрын куртик, ажлын хантааз, цамц",
-    "imageUrl": "https://cdn.zochil.shop/5b0b42f7-493a-4593-b20e-2619681fbfad.jpg"
+    "imageUrl": "https://cdn.zochil.shop/8f116cd1-f281-4825-95d6-79765ac57ee8.jpg"
   },
   {
     "id": "reflective-lights",
@@ -87,7 +88,7 @@ export const CATEGORIES: Category[] = [
     "shortName": "Туслах хэрэгсэл",
     "badgeLabel": "ACCESSORIES",
     "description": "Анхны тусламж, цоож, бүс, ХАБЭА-н нэмэлт туслах хэрэгсэл",
-    "imageUrl": "https://cdn.zochil.shop/367964e1-772c-4c41-92e9-310c2e097250.jpg"
+    "imageUrl": "https://cdn.zochil.shop/8f116cd1-f281-4825-95d6-79765ac57ee8.jpg"
   }
 ];
 
@@ -99,6 +100,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цамц",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 55000,
     "originalPriceMnt": 68000,
     "badge": "Хямдрал",
@@ -124,6 +128,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Зуны хослол",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 50000,
     "originalPriceMnt": 63000,
     "badge": "Хямдрал",
@@ -149,6 +156,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Зуны хослол",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 50000,
     "originalPriceMnt": 70000,
     "badge": "Хямдрал",
@@ -174,6 +184,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 58000,
     "originalPriceMnt": 85000,
     "badge": "Хямдрал",
@@ -200,6 +213,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Зуны хослол",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 50000,
     "originalPriceMnt": 70000,
     "badge": "Хямдрал",
@@ -224,6 +240,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Зуны хослол",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 50000,
     "originalPriceMnt": 70000,
     "badge": "Хямдрал",
@@ -248,6 +267,9 @@ export const PRODUCTS: Product[] = [
     "brand": "VAULTEX",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 12000,
     "badge": "ХАБЭА",
     "featured": true,
@@ -272,6 +294,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 160000,
     "badge": "ХАБЭА",
     "featured": true,
@@ -294,12 +319,17 @@ export const PRODUCTS: Product[] = [
   {
     "id": "spt-560453",
     "sku": "SPT-560453",
-    "name": "SF материалтай коврол (цэнхэртэй",
+    "name": "SF материалтай коврол (цэнхэртэй)",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
-    "categoryId": "ppe",
+    "series": "Өвлийн ажлын хос хувцас",
+    "categoryId": "workwear",
+    "categoryIds": [
+      "workwear",
+      "accessories",
+      "ppe"
+    ],
     "priceMnt": 3500,
-    "badge": "ХАБЭА",
+    "badge": "Ажлын хувцас",
     "featured": true,
     "imageUrl": "https://cdn.zochil.shop/8f116cd1-f281-4825-95d6-79765ac57ee8.jpg",
     "galleryUrls": [
@@ -307,7 +337,7 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "SF материалтай коврол (цэнхэр оруулагтай) · 1хайрцаг нь 40 ширхэгтэй · Нэг удаагийн коврол · Корона цагаан",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Өвлийн ажлын хос хувцас",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -318,8 +348,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-353056",
     "name": "Нимгэн ажлын хантааз",
     "brand": "safetyPT",
-    "series": "Цамц",
+    "series": "Ажлын хантааз",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 20000,
     "badge": "Ажлын хувцас",
     "featured": true,
@@ -336,7 +369,7 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Нимгэн ажлын хантааз · Өнгө: Хар хөх, саарал, неон, улаан, шар · Size: L, XL, 2XL, 3XL, 4XL",
     "specs": [
-      "Ангилал: Цамц",
+      "Ангилал: Ажлын хантааз",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -349,6 +382,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 7000,
     "badge": "ХАБЭА",
     "featured": true,
@@ -371,6 +407,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гал унтраах анхан шатны багаж",
     "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety"
+    ],
     "priceMnt": 15000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -395,6 +434,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 30000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -418,6 +460,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 5000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -442,6 +487,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 400,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -465,6 +513,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Орчны хэмжилтийн багаж",
     "categoryId": "measuring-print",
+    "categoryIds": [
+      "measuring-print"
+    ],
     "priceMnt": 45000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -488,6 +539,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Орчны хэмжилтийн багаж",
     "categoryId": "measuring-print",
+    "categoryIds": [
+      "measuring-print"
+    ],
     "priceMnt": 9000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -512,6 +566,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 18000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -534,6 +591,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 1200,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -556,6 +616,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 800,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -578,6 +641,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 20000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -600,6 +666,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 14000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -622,6 +691,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хэвлэл",
     "categoryId": "measuring-print",
+    "categoryIds": [
+      "measuring-print"
+    ],
     "priceMnt": 13000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -644,6 +716,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 16000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -668,8 +743,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-373356",
     "name": "Өвдгөвч тохойвч хосоороо",
     "brand": "safetyPT",
-    "series": "Хөл хамгаалах хэрэгсэл",
+    "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 18000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -677,9 +755,9 @@ export const PRODUCTS: Product[] = [
     "galleryUrls": [
       "https://cdn.zochil.shop/900f713c-8b68-4471-8fec-3f448b61d614.jpg"
     ],
-    "shortDescription": "Хөл хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Гар хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Хөл хамгаалах хэрэгсэл",
+      "Ангилал: Гар хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -691,7 +769,11 @@ export const PRODUCTS: Product[] = [
     "name": "жинсэн ханцуйвч",
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
-    "categoryId": "accessories",
+    "categoryId": "ppe",
+    "categoryIds": [
+      "ppe",
+      "accessories"
+    ],
     "priceMnt": 1500,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -716,6 +798,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 15000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -739,6 +824,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Орчны хэмжилтийн багаж",
     "categoryId": "measuring-print",
+    "categoryIds": [
+      "measuring-print"
+    ],
     "priceMnt": 10000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -759,8 +847,12 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-351157",
     "name": "Гэрэлтдэг дохиур",
     "brand": "safetyPT",
-    "series": "Бусад туслах хэрэгсэл",
-    "categoryId": "accessories",
+    "series": "Цацруулагч, тууз, гэрэл",
+    "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights",
+      "accessories"
+    ],
     "priceMnt": 11000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -769,9 +861,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/13f5d897-6c91-436b-bc20-f965c7de351a.jpg",
       "https://cdn.zochil.shop/16284eaf-1d6f-43fa-aa27-a75cbbde2122.jpg"
     ],
-    "shortDescription": "Бусад туслах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Цацруулагч, тууз, гэрэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Бусад туслах хэрэгсэл",
+      "Ангилал: Цацруулагч, тууз, гэрэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -784,6 +876,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 10000,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -808,6 +903,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 1500,
     "badge": "Эрэлттэй",
     "featured": true,
@@ -831,6 +929,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 38000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -855,9 +956,14 @@ export const PRODUCTS: Product[] = [
     "name": "Гагнуурын хөшиг 1.7*2.4 метр",
     "brand": "safetyPT",
     "series": "Гагнуурчны хамгаалах хэрэгсэл",
-    "categoryId": "fire-safety",
+    "categoryId": "ppe",
+    "categoryIds": [
+      "ppe",
+      "accessories",
+      "fire-safety"
+    ],
     "priceMnt": 380000,
-    "badge": "Гал унтраах",
+    "badge": "ХАБЭА",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/aa6ce71b-9ea5-4471-921a-45c59467fc4c.jpg",
     "galleryUrls": [
@@ -881,9 +987,14 @@ export const PRODUCTS: Product[] = [
     "name": "Гагнуурын хөшиг 1.7*1.7метр",
     "brand": "safetyPT",
     "series": "Гагнуурчны хамгаалах хэрэгсэл",
-    "categoryId": "fire-safety",
+    "categoryId": "accessories",
+    "categoryIds": [
+      "accessories",
+      "fire-safety",
+      "ppe"
+    ],
     "priceMnt": 300000,
-    "badge": "Гал унтраах",
+    "badge": "Туслах",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/83b1da3e-2559-46bc-b126-b6a1321a6f4d.jpg",
     "galleryUrls": [
@@ -908,6 +1019,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 12000,
     "badge": "Туслах",
     "featured": false,
@@ -934,6 +1048,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 15000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -958,6 +1075,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 43000,
     "badge": "Туслах",
     "featured": false,
@@ -982,6 +1102,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 480000,
     "badge": "Туслах",
     "featured": false,
@@ -1006,6 +1129,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 85000,
     "badge": "Туслах",
     "featured": false,
@@ -1030,6 +1156,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 68000,
     "badge": "Туслах",
     "featured": false,
@@ -1055,6 +1184,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 230000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1079,6 +1211,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 20000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1103,6 +1238,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 26000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1128,6 +1266,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 300000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1155,6 +1296,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гал унтраах анхан шатны багаж",
     "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety"
+    ],
     "priceMnt": 12000,
     "badge": "Гал унтраах",
     "featured": false,
@@ -1179,6 +1323,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гал унтраах анхан шатны багаж",
     "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety"
+    ],
     "priceMnt": 10000,
     "badge": "Гал унтраах",
     "featured": false,
@@ -1203,6 +1350,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гал унтраах анхан шатны багаж",
     "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety"
+    ],
     "priceMnt": 7000,
     "badge": "Гал унтраах",
     "featured": false,
@@ -1227,6 +1377,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 60000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1249,6 +1402,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 27000,
     "badge": "Туслах",
     "featured": false,
@@ -1273,6 +1429,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 4000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1300,6 +1459,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 4000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1326,6 +1488,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 13000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1349,6 +1514,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 6000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1371,6 +1539,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 2000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1393,6 +1564,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Ажлын хантааз",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 8000,
     "badge": "Ажлын хувцас",
     "featured": false,
@@ -1415,6 +1589,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Ажлын хантааз",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 5500,
     "badge": "Ажлын хувцас",
     "featured": false,
@@ -1437,6 +1614,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 650,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1460,6 +1640,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 6000,
     "badge": "Туслах",
     "featured": false,
@@ -1483,6 +1666,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 15000,
     "badge": "Цацруулагч",
     "featured": false,
@@ -1507,6 +1693,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 7000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1530,6 +1719,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 15000,
     "badge": "Туслах",
     "featured": false,
@@ -1552,6 +1744,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 17000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1571,10 +1766,13 @@ export const PRODUCTS: Product[] = [
   {
     "id": "spt-641545",
     "sku": "SPT-641545",
-    "name": "Цацруулагчтай хантааз (цэнхэр не",
+    "name": "Цацруулагчтай хантааз (цэнхэр не)",
     "brand": "safetyPT",
     "series": "Ажлын хантааз",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 8000,
     "badge": "Ажлын хувцас",
     "featured": false,
@@ -1598,6 +1796,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 2000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1620,6 +1821,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 6500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1643,6 +1847,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Ажлын хантааз",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 5000,
     "badge": "Ажлын хувцас",
     "featured": false,
@@ -1667,6 +1874,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 65000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1688,8 +1898,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-605661",
     "name": "Гагнуурын хамелион шилний шил",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1700,7 +1913,7 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Гагнуурын хамелион шилний шил жижиг хэмжээтэй (105*46мм)",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Нүд хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -1711,8 +1924,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-605660",
     "name": "Гагнуурын хамелион багны шил",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 1000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1723,7 +1939,7 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Гагнуурын хамелион багны шил том хэмжээтэй (115*88мм)",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Нүд хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -1734,8 +1950,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-605658",
     "name": "Гагнуурчны даавуун малгай",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 25000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1747,7 +1966,7 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Өнгө: Хар, ногоон, зурагтай",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Толгой хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -1760,6 +1979,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 23000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1785,6 +2007,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1807,6 +2032,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 20000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1832,6 +2060,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 15000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1857,6 +2088,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Орчны хэмжилтийн багаж",
     "categoryId": "measuring-print",
+    "categoryIds": [
+      "measuring-print"
+    ],
     "priceMnt": 6000,
     "badge": "Хэмжилт",
     "featured": false,
@@ -1878,8 +2112,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-605641",
     "name": "Гагнуурын хамелион баг",
     "brand": "safetyPT",
-    "series": "Толгой хамгаалах хэрэгсэл",
+    "series": "Гагнуурчны хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 20000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1891,7 +2128,7 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Гагнуурын хамелион баг (шил болдог)",
     "specs": [
-      "Ангилал: Толгой хамгаалах хэрэгсэл",
+      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -1902,10 +2139,14 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-605640",
     "name": "Нурууны бүс",
     "brand": "safetyPT",
-    "series": "Хамгаалах хэрэгсэл",
-    "categoryId": "ppe",
+    "series": "Бусад туслах хэрэгсэл",
+    "categoryId": "accessories",
+    "categoryIds": [
+      "accessories",
+      "ppe"
+    ],
     "priceMnt": 29000,
-    "badge": "ХАБЭА",
+    "badge": "Туслах",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/c8f20ad9-c93e-4b0a-bd52-02bef0d812b4.jpg",
     "galleryUrls": [
@@ -1915,9 +2156,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/1ef1baa2-42f6-4104-bc2d-7e5c67ea48bf.jpg",
       "https://cdn.zochil.shop/e3da2462-1b42-4962-a5e2-34d6fc649290.jpg"
     ],
-    "shortDescription": "Хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Бусад туслах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Хамгаалах хэрэгсэл",
+      "Ангилал: Бусад туслах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -1930,6 +2171,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 250000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1952,6 +2196,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 85000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1974,6 +2221,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 85000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -1996,6 +2246,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 85000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2018,6 +2271,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 10000,
     "badge": "Туслах",
     "featured": false,
@@ -2040,6 +2296,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 13000,
     "badge": "Туслах",
     "featured": false,
@@ -2063,6 +2322,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 15000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2086,6 +2348,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 12000,
     "badge": "Туслах",
     "featured": false,
@@ -2108,6 +2373,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 45000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2131,6 +2399,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 6500,
     "badge": "Туслах",
     "featured": false,
@@ -2156,6 +2427,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 8000,
     "badge": "Туслах",
     "featured": false,
@@ -2180,6 +2454,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 75000,
     "badge": "Туслах",
     "featured": false,
@@ -2204,6 +2481,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2227,6 +2507,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 9000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2251,6 +2534,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 8500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2273,6 +2559,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 10000,
     "badge": "Цацруулагч",
     "featured": false,
@@ -2296,6 +2585,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 14000,
     "badge": "Цацруулагч",
     "featured": false,
@@ -2319,6 +2611,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 24000,
     "badge": "Туслах",
     "featured": false,
@@ -2340,10 +2635,14 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-560524",
     "name": "Хормогч (цагирагтай)",
     "brand": "safetyPT",
-    "series": "Ажлын хувцас",
-    "categoryId": "workwear",
+    "series": "Хамгаалах хэрэгсэл",
+    "categoryId": "ppe",
+    "categoryIds": [
+      "ppe",
+      "workwear"
+    ],
     "priceMnt": 12000,
-    "badge": "Ажлын хувцас",
+    "badge": "ХАБЭА",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/c18a6440-2346-40ec-b50f-7023b2da0834.jpg",
     "galleryUrls": [
@@ -2352,9 +2651,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/d736ba27-463a-4bf4-9b4c-7a3a60f52558.jpg",
       "https://cdn.zochil.shop/5be3c56a-1990-486c-bd45-fe12d5f841d1.jpg"
     ],
-    "shortDescription": "Ажлын хувцас — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Ажлын хувцас",
+      "Ангилал: Хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -2365,10 +2664,14 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-560519",
     "name": "Хормогч (кенгуру)",
     "brand": "safetyPT",
-    "series": "Ажлын хувцас",
-    "categoryId": "workwear",
+    "series": "Хамгаалах хэрэгсэл",
+    "categoryId": "ppe",
+    "categoryIds": [
+      "ppe",
+      "workwear"
+    ],
     "priceMnt": 25000,
-    "badge": "Ажлын хувцас",
+    "badge": "ХАБЭА",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/c54d58f0-8598-44ea-a28c-f6205ab17861.jpg",
     "galleryUrls": [
@@ -2376,9 +2679,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/15f16256-81fd-4eb2-a234-0fdaa1ac98b7.jpg",
       "https://cdn.zochil.shop/3a3b9af6-1656-49af-b629-b7763c5da924.jpg"
     ],
-    "shortDescription": "Ажлын хувцас — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Ажлын хувцас",
+      "Ангилал: Хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -2389,8 +2692,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-560516",
     "name": "Өндөр температур бээлий",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 18000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2401,7 +2707,7 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Дулаан тусгаардагч, өндөр температурт тэсвэртэй бээлий",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Гар хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -2413,9 +2719,13 @@ export const PRODUCTS: Product[] = [
     "name": "Өндөр температурын хормогч",
     "brand": "safetyPT",
     "series": "Гагнуурчны хамгаалах хэрэгсэл",
-    "categoryId": "workwear",
+    "categoryId": "ppe",
+    "categoryIds": [
+      "ppe",
+      "workwear"
+    ],
     "priceMnt": 30000,
-    "badge": "Ажлын хувцас",
+    "badge": "ХАБЭА",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/58017f72-ce18-410c-af0d-9744f2bdb63f.jpg",
     "galleryUrls": [
@@ -2435,8 +2745,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-560510",
     "name": "Илгэн малгай",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 19000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2446,9 +2759,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/380c76fa-f266-4e10-93e5-9d1f38feb704.jpg",
       "https://cdn.zochil.shop/7c57770f-5665-4de9-aaf8-3e58c64326ee.jpg"
     ],
-    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Толгой хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Толгой хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -2459,18 +2772,22 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-560506",
     "name": "Эм сан, анхны тусламжийн хайрцаг",
     "brand": "safetyPT",
-    "series": "Бусад туслах хэрэгсэл",
-    "categoryId": "accessories",
+    "series": "Хамгаалах хэрэгсэл",
+    "categoryId": "ppe",
+    "categoryIds": [
+      "ppe",
+      "accessories"
+    ],
     "priceMnt": 25000,
-    "badge": "Туслах",
+    "badge": "ХАБЭА",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/b33bffa3-fd52-411f-9dfe-17e08469a6b3.jpg",
     "galleryUrls": [
       "https://cdn.zochil.shop/b33bffa3-fd52-411f-9dfe-17e08469a6b3.jpg"
     ],
-    "shortDescription": "Бусад туслах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Бусад туслах хэрэгсэл",
+      "Ангилал: Хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -2481,8 +2798,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-560504",
     "name": "Гагнуурын баг",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 19000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2492,9 +2812,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/b94ef3ab-8cd2-418a-95c6-cc50affbc79e.jpg",
       "https://cdn.zochil.shop/348f345b-f293-4cef-b8c2-c2fe353c30be.jpg"
     ],
-    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Толгой хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Толгой хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -2506,9 +2826,14 @@ export const PRODUCTS: Product[] = [
     "name": "Стикер",
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
-    "categoryId": "ppe",
+    "categoryId": "measuring-print",
+    "categoryIds": [
+      "measuring-print",
+      "accessories",
+      "ppe"
+    ],
     "priceMnt": 10000,
-    "badge": "ХАБЭА",
+    "badge": "Хэмжилт",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/82337840-c189-491d-832f-367468795ef0.jpg",
     "galleryUrls": [
@@ -2533,6 +2858,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 19000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2557,6 +2885,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 1000,
     "badge": "Цацруулагч",
     "featured": false,
@@ -2579,9 +2910,13 @@ export const PRODUCTS: Product[] = [
     "name": "Цацруулагч",
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
-    "categoryId": "ppe",
+    "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights",
+      "ppe"
+    ],
     "priceMnt": 2000,
-    "badge": "ХАБЭА",
+    "badge": "Цацруулагч",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/10044068-13bb-4996-9620-861dbd8d57fe.jpg",
     "galleryUrls": [
@@ -2602,8 +2937,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-560455",
     "name": "Шүүлтүүртэй баг (хий, тоос)",
     "brand": "safetyPT",
-    "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
+    "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 30000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2612,9 +2950,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/65a8dbfe-53c8-44db-affb-ae083c571bdf.jpg",
       "https://cdn.zochil.shop/002c5e54-ba1c-4c90-8836-6d7da4914efe.jpg"
     ],
-    "shortDescription": "Амьсгалын замыг хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Нүд хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Амьсгалын замыг хамгаалах хэрэгсэл",
+      "Ангилал: Нүд хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -2627,6 +2965,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 10000,
     "badge": "Цацруулагч",
     "featured": false,
@@ -2650,6 +2991,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 1000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2672,6 +3016,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 1000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2696,6 +3043,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 10000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2723,6 +3073,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 35000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2747,6 +3100,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 65000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2770,6 +3126,9 @@ export const PRODUCTS: Product[] = [
     "brand": "DELTA PLUS",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 40000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2793,6 +3152,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 45000,
     "badge": "Туслах",
     "featured": false,
@@ -2815,6 +3177,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 12000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2839,6 +3204,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 7500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2862,6 +3230,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 7500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2885,6 +3256,9 @@ export const PRODUCTS: Product[] = [
     "brand": "PORTWEST",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 12000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -2909,6 +3283,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 500,
     "badge": "Цацруулагч",
     "featured": false,
@@ -2930,9 +3307,13 @@ export const PRODUCTS: Product[] = [
     "name": "Толгойн гэрэл касканд тогтоогч",
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
-    "categoryId": "accessories",
+    "categoryId": "ppe",
+    "categoryIds": [
+      "ppe",
+      "accessories"
+    ],
     "priceMnt": 2000,
-    "badge": "Туслах",
+    "badge": "ХАБЭА",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/eb50ec33-5f89-4b9b-ac59-d886d35903fc.jpg",
     "galleryUrls": [
@@ -2953,9 +3334,13 @@ export const PRODUCTS: Product[] = [
     "name": "Касканд тогтоодог гэрэл",
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
-    "categoryId": "reflective-lights",
+    "categoryId": "ppe",
+    "categoryIds": [
+      "ppe",
+      "reflective-lights"
+    ],
     "priceMnt": 45000,
-    "badge": "Цацруулагч",
+    "badge": "ХАБЭА",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/dfdb3ef2-3065-46a2-b5a9-396ed5a8a00a.jpg",
     "galleryUrls": [
@@ -2973,12 +3358,16 @@ export const PRODUCTS: Product[] = [
   {
     "id": "spt-503846",
     "sku": "SPT-503846",
-    "name": "Мөрөвч өмдтэй усны гутал (вэйдер",
+    "name": "Мөрөвч өмдтэй усны гутал (вэйдер)",
     "brand": "safetyPT",
-    "series": "Хөл хамгаалах хэрэгсэл",
-    "categoryId": "workwear",
+    "series": "Зуны хослол",
+    "categoryId": "ppe",
+    "categoryIds": [
+      "ppe",
+      "workwear"
+    ],
     "priceMnt": 45000,
-    "badge": "Ажлын хувцас",
+    "badge": "ХАБЭА",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/02642a4a-28f3-42d3-a7b4-40b770020196.jpg",
     "galleryUrls": [
@@ -2988,7 +3377,7 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Size: 40, 41, 42, 43, 44, 45",
     "specs": [
-      "Ангилал: Хөл хамгаалах хэрэгсэл",
+      "Ангилал: Зуны хослол",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -3001,6 +3390,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 10000,
     "badge": "Цацруулагч",
     "featured": false,
@@ -3023,9 +3415,13 @@ export const PRODUCTS: Product[] = [
     "name": "Гагнуурын электродны бүс",
     "brand": "safetyPT",
     "series": "Гагнуурчны хамгаалах хэрэгсэл",
-    "categoryId": "accessories",
+    "categoryId": "ppe",
+    "categoryIds": [
+      "ppe",
+      "accessories"
+    ],
     "priceMnt": 11000,
-    "badge": "Туслах",
+    "badge": "ХАБЭА",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/376b8d07-0eee-46a3-be3a-8bcb227bbc92.jpg",
     "galleryUrls": [
@@ -3047,6 +3443,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 10000,
     "badge": "Туслах",
     "featured": false,
@@ -3070,6 +3469,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 5000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3096,6 +3498,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 4000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3119,6 +3524,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 12000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3143,6 +3551,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 14000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3167,8 +3578,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-503810",
     "name": "Гагнуурын багны шил",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3176,9 +3590,9 @@ export const PRODUCTS: Product[] = [
     "galleryUrls": [
       "https://cdn.zochil.shop/6be6497d-0610-4bb5-9c4e-68f9b129f823.jpg"
     ],
-    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Толгой хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Толгой хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -3189,8 +3603,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-503808",
     "name": "Касканд тогтоодог гагнуурын баг",
     "brand": "safetyPT",
-    "series": "Толгой хамгаалах хэрэгсэл",
+    "series": "Гагнуурчны хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 9500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3199,9 +3616,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/cc0fb4f4-86d5-4052-b6d6-0615ee654bf5.jpg",
       "https://cdn.zochil.shop/a0b13bb8-dc14-4b63-868b-2fd756843644.jpg"
     ],
-    "shortDescription": "Толгой хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Толгой хамгаалах хэрэгсэл",
+      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -3214,6 +3631,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 7500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3239,6 +3659,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 25000,
     "badge": "Туслах",
     "featured": false,
@@ -3261,8 +3684,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-503803",
     "name": "Гагнуурын зурагтай электрон баг",
     "brand": "safetyPT",
-    "series": "Толгой хамгаалах хэрэгсэл",
+    "series": "Гагнуурчны хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 38000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3270,9 +3696,9 @@ export const PRODUCTS: Product[] = [
     "galleryUrls": [
       "https://cdn.zochil.shop/df2cb9af-743b-44f8-9329-b9058b415f6c.jpg"
     ],
-    "shortDescription": "Толгой хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Толгой хамгаалах хэрэгсэл",
+      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -3285,6 +3711,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 58000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3309,6 +3738,9 @@ export const PRODUCTS: Product[] = [
     "brand": "MSA",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 45000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3335,6 +3767,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 1500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3357,8 +3792,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-457905",
     "name": "Гагнуурын шилний запас",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 7000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3367,9 +3805,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/09bb92ac-b0e1-4450-813a-86d1795e6b0d.jpg",
       "https://cdn.zochil.shop/e1880fbf-8873-4333-ab6e-2a93b46701cb.jpg"
     ],
-    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Нүд хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Нүд хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -3380,8 +3818,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-457904",
     "name": "Гагнуурын нүдний шил",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 10000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3391,9 +3832,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/f3627fcb-2acd-4ace-8f75-9291932fa759.jpg",
       "https://cdn.zochil.shop/022c19fe-ca22-44c4-a61f-cfb9d5910314.jpg"
     ],
-    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Нүд хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Нүд хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -3404,8 +3845,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-457899",
     "name": "Гагнуурын баг",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 25000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3414,9 +3858,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/22dbcedf-8f95-44e7-993c-ec54de101e32.jpg",
       "https://cdn.zochil.shop/8194fa44-d811-4855-bbb6-f3cb14692662.jpg"
     ],
-    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Толгой хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Толгой хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -3427,8 +3871,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-457897",
     "name": "Касканд суурилуулдаг нүүр хаалт",
     "brand": "safetyPT",
-    "series": "Нүд хамгаалах хэрэгсэл",
+    "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 5000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3439,9 +3886,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/9597eb96-99d8-4adc-93d3-88beab252388.jpg",
       "https://cdn.zochil.shop/f38252ff-ebe0-460e-a876-32f1fdd2ad6c.jpg"
     ],
-    "shortDescription": "Нүд хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Толгой хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Нүд хамгаалах хэрэгсэл",
+      "Ангилал: Толгой хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -3452,8 +3899,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-457888",
     "name": "Нүүрний хаалт",
     "brand": "safetyPT",
-    "series": "Нүд хамгаалах хэрэгсэл",
+    "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 5500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3462,9 +3912,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/be9a84b3-0f44-4dc0-8f4f-308ef8c0f0c2.jpg",
       "https://cdn.zochil.shop/54a0c5aa-23ab-46d7-a9ad-b5e1f8b64be3.jpg"
     ],
-    "shortDescription": "Нүд хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Толгой хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Нүд хамгаалах хэрэгсэл",
+      "Ангилал: Толгой хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -3477,6 +3927,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 70000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3501,6 +3954,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 70000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3525,6 +3981,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 75000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3550,6 +4009,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 75000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3573,6 +4035,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 55000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3598,6 +4063,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Зуны хослол",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 40000,
     "badge": "Ажлын хувцас",
     "featured": false,
@@ -3620,6 +4088,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Зуны хослол",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 75000,
     "badge": "Ажлын хувцас",
     "featured": false,
@@ -3644,6 +4115,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Ажлын хантааз",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 33000,
     "badge": "Ажлын хувцас",
     "featured": false,
@@ -3667,6 +4141,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 4500,
     "badge": "Туслах",
     "featured": false,
@@ -3689,6 +4166,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 8500,
     "badge": "Туслах",
     "featured": false,
@@ -3711,6 +4191,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 48000,
     "badge": "Туслах",
     "featured": false,
@@ -3734,8 +4217,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-452970",
     "name": "Шүүлтүүртэй багны запас шүүлтүүр",
     "brand": "safetyPT",
-    "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
+    "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 9000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3746,7 +4232,7 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Шүүлтүүр",
     "specs": [
-      "Ангилал: Амьсгалын замыг хамгаалах хэрэгсэл",
+      "Ангилал: Толгой хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -3757,8 +4243,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-452964",
     "name": "Шүүлтүүртэй баг",
     "brand": "safetyPT",
-    "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
+    "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 35000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3768,9 +4257,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/671aa2c5-5eb7-49c9-b140-911e34adf164.jpg",
       "https://cdn.zochil.shop/078ec2a6-229e-4743-a6e7-93a416bec5a6.jpg"
     ],
-    "shortDescription": "Амьсгалын замыг хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Толгой хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Амьсгалын замыг хамгаалах хэрэгсэл",
+      "Ангилал: Толгой хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн (1 ш)",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -3783,6 +4272,9 @@ export const PRODUCTS: Product[] = [
     "brand": "MSA",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 30000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3806,6 +4298,9 @@ export const PRODUCTS: Product[] = [
     "brand": "MSA",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 25000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3832,6 +4327,9 @@ export const PRODUCTS: Product[] = [
     "brand": "MSA",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 30000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3858,6 +4356,9 @@ export const PRODUCTS: Product[] = [
     "brand": "MSA",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 25000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3883,6 +4384,9 @@ export const PRODUCTS: Product[] = [
     "brand": "HONEYWELL",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3905,8 +4409,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-413915",
     "name": "Дотортой хантааз",
     "brand": "safetyPT",
-    "series": "Ажлын хантааз",
+    "series": "Хавар намрын куртик",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 38000,
     "badge": "Ажлын хувцас",
     "featured": false,
@@ -3914,9 +4421,9 @@ export const PRODUCTS: Product[] = [
     "galleryUrls": [
       "https://cdn.zochil.shop/3e50053f-fe1e-4724-a329-5f5940527959.jpg"
     ],
-    "shortDescription": "Ажлын хантааз — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Хавар намрын куртик — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Ажлын хантааз",
+      "Ангилал: Хавар намрын куртик",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -3929,6 +4436,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 6500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -3951,6 +4461,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 4000,
     "badge": "Туслах",
     "featured": false,
@@ -3973,6 +4486,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 8500,
     "badge": "Туслах",
     "featured": false,
@@ -3995,8 +4511,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-411424",
     "name": "Гагнуурын илгэн хослол",
     "brand": "safetyPT",
-    "series": "Хавар намрын куртик",
+    "series": "Зуны хослол",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 160000,
     "badge": "Ажлын хувцас",
     "featured": false,
@@ -4008,9 +4527,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/d1fb4506-10e3-44cf-9ed5-5987c170b567.jpg",
       "https://cdn.zochil.shop/138ec926-ede0-4cb5-a111-3418769359c5.jpg"
     ],
-    "shortDescription": "Хавар намрын куртик — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Зуны хослол — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Хавар намрын куртик",
+      "Ангилал: Зуны хослол",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -4023,6 +4542,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 3500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4047,6 +4569,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 9500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4069,6 +4594,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 750,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4092,6 +4620,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хөл хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 28000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4115,6 +4646,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 3000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4139,6 +4673,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 20000,
     "badge": "Цацруулагч",
     "featured": false,
@@ -4161,6 +4698,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 30000,
     "badge": "Цацруулагч",
     "featured": false,
@@ -4188,6 +4728,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 15000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4213,6 +4756,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 7500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4235,6 +4781,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 20000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4259,6 +4808,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 14000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4281,6 +4833,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 14000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4305,6 +4860,9 @@ export const PRODUCTS: Product[] = [
     "brand": "DELTA PLUS",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 20000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4328,6 +4886,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Өвлийн ажлын хос хувцас",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 160000,
     "badge": "Ажлын хувцас",
     "featured": false,
@@ -4351,6 +4912,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 1200,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4375,6 +4939,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 2200,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4399,6 +4966,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 200000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4423,6 +4993,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 28000,
     "badge": "Туслах",
     "featured": false,
@@ -4447,6 +5020,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 8000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4470,6 +5046,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 25000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4494,6 +5073,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 18000,
     "badge": "Туслах",
     "featured": false,
@@ -4514,8 +5096,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-389767",
     "name": "Шил болж салдаг баг",
     "brand": "safetyPT",
-    "series": "Нүд хамгаалах хэрэгсэл",
+    "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 8000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4528,7 +5113,7 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Шил болж салдаг баг · Өнгө: Тунгалаг, хар саарал, солонгон",
     "specs": [
-      "Ангилал: Нүд хамгаалах хэрэгсэл",
+      "Ангилал: Толгой хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -4541,6 +5126,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Хэвлэл",
     "categoryId": "measuring-print",
+    "categoryIds": [
+      "measuring-print"
+    ],
     "priceMnt": 5000,
     "badge": "Хэмжилт",
     "featured": false,
@@ -4566,6 +5154,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 23000,
     "badge": "Туслах",
     "featured": false,
@@ -4589,6 +5180,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гал унтраах анхан шатны багаж",
     "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety"
+    ],
     "priceMnt": 18000,
     "badge": "Гал унтраах",
     "featured": false,
@@ -4611,6 +5205,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гал унтраах анхан шатны багаж",
     "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety"
+    ],
     "priceMnt": 14000,
     "badge": "Гал унтраах",
     "featured": false,
@@ -4633,6 +5230,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гал унтраах анхан шатны багаж",
     "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety"
+    ],
     "priceMnt": 11000,
     "badge": "Гал унтраах",
     "featured": false,
@@ -4655,6 +5255,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гал унтраах анхан шатны багаж",
     "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety"
+    ],
     "priceMnt": 15000,
     "badge": "Гал унтраах",
     "featured": false,
@@ -4675,19 +5278,23 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-379214",
     "name": "Машины соронзтой гэрэл",
     "brand": "safetyPT",
-    "series": "Бусад туслах хэрэгсэл",
-    "categoryId": "accessories",
+    "series": "Цацруулагч, тууз, гэрэл",
+    "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights",
+      "accessories"
+    ],
     "priceMnt": 35000,
-    "badge": "Туслах",
+    "badge": "Цацруулагч",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/add1aec6-b0d2-451d-9f09-305491d2fb4a.jpg",
     "galleryUrls": [
       "https://cdn.zochil.shop/add1aec6-b0d2-451d-9f09-305491d2fb4a.jpg",
       "https://cdn.zochil.shop/36a3981c-d7ba-420e-88f1-7fb15192247a.jpg"
     ],
-    "shortDescription": "Бусад туслах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Цацруулагч, тууз, гэрэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Бусад туслах хэрэгсэл",
+      "Ангилал: Цацруулагч, тууз, гэрэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -4700,6 +5307,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 4000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4722,6 +5332,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 7000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4742,8 +5355,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-375653",
     "name": "Гагнуур баг",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 18000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4753,9 +5369,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/932ce4f8-b1a8-448e-95e0-558c848290b8.jpg",
       "https://cdn.zochil.shop/a8143782-7e95-435a-ace5-e3ead06f2b1e.jpg"
     ],
-    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Толгой хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Толгой хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -4768,6 +5384,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 2500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4791,9 +5410,13 @@ export const PRODUCTS: Product[] = [
     "name": "Нимгэн даавуун коврол",
     "brand": "safetyPT",
     "series": "Зуны хослол",
-    "categoryId": "accessories",
+    "categoryId": "workwear",
+    "categoryIds": [
+      "workwear",
+      "accessories"
+    ],
     "priceMnt": 30000,
-    "badge": "Туслах",
+    "badge": "Ажлын хувцас",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/2878a563-f2bf-4bde-85f1-434a7a49f54b.jpg",
     "galleryUrls": [
@@ -4814,9 +5437,13 @@ export const PRODUCTS: Product[] = [
     "name": "Неон цацруулагчтай борооны цув",
     "brand": "safetyPT",
     "series": "Зуны хослол",
-    "categoryId": "accessories",
+    "categoryId": "workwear",
+    "categoryIds": [
+      "workwear",
+      "accessories"
+    ],
     "priceMnt": 16000,
-    "badge": "Туслах",
+    "badge": "Ажлын хувцас",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/911dd30e-e7cf-4ae3-a5dd-21eb06f0cda1.jpg",
     "galleryUrls": [
@@ -4837,6 +5464,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 18000,
     "badge": "Туслах",
     "featured": false,
@@ -4860,6 +5490,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 18000,
     "badge": "Туслах",
     "featured": false,
@@ -4881,8 +5514,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-370673",
     "name": "Гагнуурын элгэн баг",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 25000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -4893,9 +5529,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/e8517ecd-7ea0-4f8e-8abe-02efb72edf3c.jpg",
       "https://cdn.zochil.shop/4d30c522-3579-409f-8fdd-f793fa7c5544.jpg"
     ],
-    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Толгой хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Толгой хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -4908,6 +5544,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 9000,
     "badge": "Цацруулагч",
     "featured": false,
@@ -4930,6 +5569,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 9000,
     "badge": "Цацруулагч",
     "featured": false,
@@ -4956,6 +5598,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 8000,
     "badge": "Цацруулагч",
     "featured": false,
@@ -4981,6 +5626,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 20000,
     "badge": "Туслах",
     "featured": false,
@@ -5003,6 +5651,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 18000,
     "badge": "Туслах",
     "featured": false,
@@ -5025,6 +5676,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 70000,
     "badge": "Туслах",
     "featured": false,
@@ -5048,9 +5702,13 @@ export const PRODUCTS: Product[] = [
     "name": "Гал унтраах бээлий",
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
-    "categoryId": "fire-safety",
+    "categoryId": "ppe",
+    "categoryIds": [
+      "ppe",
+      "fire-safety"
+    ],
     "priceMnt": 20000,
-    "badge": "Гал унтраах",
+    "badge": "ХАБЭА",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/38bc7ef2-64c8-41d0-ae48-ccbc74f6f17a.jpg",
     "galleryUrls": [
@@ -5070,9 +5728,13 @@ export const PRODUCTS: Product[] = [
     "name": "Гал унтраах бээлий",
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
-    "categoryId": "ppe",
+    "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety",
+      "ppe"
+    ],
     "priceMnt": 15000,
-    "badge": "ХАБЭА",
+    "badge": "Гал унтраах",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/39683e9a-3967-4527-94ac-2e106924c785.jpg",
     "galleryUrls": [
@@ -5093,6 +5755,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 8000,
     "badge": "Туслах",
     "featured": false,
@@ -5116,8 +5781,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-359818",
     "name": "Гагнуур нүдний шил",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 5000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5125,9 +5793,9 @@ export const PRODUCTS: Product[] = [
     "galleryUrls": [
       "https://cdn.zochil.shop/750d1109-daaf-42b0-a255-6fc074c70dd8.jpg"
     ],
-    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Нүд хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Нүд хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -5140,6 +5808,9 @@ export const PRODUCTS: Product[] = [
     "brand": "DELTA PLUS",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 42000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5164,9 +5835,13 @@ export const PRODUCTS: Product[] = [
     "name": "Борооны хослол",
     "brand": "safetyPT",
     "series": "Зуны хослол",
-    "categoryId": "accessories",
+    "categoryId": "workwear",
+    "categoryIds": [
+      "workwear",
+      "accessories"
+    ],
     "priceMnt": 38000,
-    "badge": "Туслах",
+    "badge": "Ажлын хувцас",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/7f300964-5ab5-454f-a5e2-5c168a4f0e75.jpg",
     "galleryUrls": [
@@ -5187,6 +5862,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 6000,
     "badge": "Туслах",
     "featured": false,
@@ -5208,9 +5886,13 @@ export const PRODUCTS: Product[] = [
     "name": "Борооны коврол",
     "brand": "safetyPT",
     "series": "Зуны хослол",
-    "categoryId": "accessories",
+    "categoryId": "workwear",
+    "categoryIds": [
+      "workwear",
+      "accessories"
+    ],
     "priceMnt": 38000,
-    "badge": "Туслах",
+    "badge": "Ажлын хувцас",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/aa036213-a0e1-4d35-8734-13716e5a46d6.jpg",
     "galleryUrls": [
@@ -5232,9 +5914,13 @@ export const PRODUCTS: Product[] = [
     "name": "Элгэн ханцуйвч",
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
-    "categoryId": "accessories",
+    "categoryId": "ppe",
+    "categoryIds": [
+      "ppe",
+      "accessories"
+    ],
     "priceMnt": 15000,
-    "badge": "Туслах",
+    "badge": "ХАБЭА",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/a9934a47-de52-4f67-a646-8b0d0cd96e62.jpg",
     "galleryUrls": [
@@ -5257,6 +5943,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 2000,
     "badge": "Туслах",
     "featured": false,
@@ -5278,18 +5967,22 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-357354",
     "name": "Барилгын ажил явагдаж байна",
     "brand": "safetyPT",
-    "series": "Гал унтраах анхан шатны багаж",
-    "categoryId": "fire-safety",
+    "series": "Бусад туслах хэрэгсэл",
+    "categoryId": "accessories",
+    "categoryIds": [
+      "accessories",
+      "fire-safety"
+    ],
     "priceMnt": 12000,
-    "badge": "Гал унтраах",
+    "badge": "Туслах",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/eb4fdc20-c2ed-48e1-a589-e3313e788dde.jpg",
     "galleryUrls": [
       "https://cdn.zochil.shop/eb4fdc20-c2ed-48e1-a589-e3313e788dde.jpg"
     ],
-    "shortDescription": "Гал унтраах анхан шатны багаж — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Бусад туслах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Гал унтраах анхан шатны багаж",
+      "Ангилал: Бусад туслах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -5302,6 +5995,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 15000,
     "badge": "Туслах",
     "featured": false,
@@ -5324,6 +6020,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гал унтраах анхан шатны багаж",
     "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety"
+    ],
     "priceMnt": 23000,
     "badge": "Гал унтраах",
     "featured": false,
@@ -5346,6 +6045,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гал унтраах анхан шатны багаж",
     "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety"
+    ],
     "priceMnt": 11000,
     "badge": "Гал унтраах",
     "featured": false,
@@ -5368,6 +6070,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гал унтраах анхан шатны багаж",
     "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety"
+    ],
     "priceMnt": 33000,
     "badge": "Гал унтраах",
     "featured": false,
@@ -5390,6 +6095,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 14000,
     "badge": "Туслах",
     "featured": false,
@@ -5413,6 +6121,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гал унтраах анхан шатны багаж",
     "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety"
+    ],
     "priceMnt": 30000,
     "badge": "Гал унтраах",
     "featured": false,
@@ -5433,8 +6144,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-356853",
     "name": "Гагнуурын бээлий",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 12000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5442,9 +6156,9 @@ export const PRODUCTS: Product[] = [
     "galleryUrls": [
       "https://cdn.zochil.shop/bacaa12d-bfe8-4220-9932-2377c06fa31f.jpg"
     ],
-    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Гар хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Гар хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -5455,8 +6169,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-356852",
     "name": "Lincoln гагнуурын бээлий",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 12000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5464,9 +6181,9 @@ export const PRODUCTS: Product[] = [
     "galleryUrls": [
       "https://cdn.zochil.shop/bd5c0cde-c822-405a-b0de-d57c9e803d7d.jpg"
     ],
-    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Гар хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Гар хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -5477,8 +6194,11 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-356851",
     "name": "Гагнуурын бээлий",
     "brand": "safetyPT",
-    "series": "Гагнуурчны хамгаалах хэрэгсэл",
+    "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 8000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5486,9 +6206,9 @@ export const PRODUCTS: Product[] = [
     "galleryUrls": [
       "https://cdn.zochil.shop/26f10521-f9e2-4453-af1c-053bebb79044.jpg"
     ],
-    "shortDescription": "Гагнуурчны хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Гар хамгаалах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Гагнуурчны хамгаалах хэрэгсэл",
+      "Ангилал: Гар хамгаалах хэрэгсэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -5499,18 +6219,22 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-356850",
     "name": "Анхаар 200метр тууз",
     "brand": "safetyPT",
-    "series": "Бусад туслах хэрэгсэл",
-    "categoryId": "accessories",
+    "series": "Цацруулагч, тууз, гэрэл",
+    "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights",
+      "accessories"
+    ],
     "priceMnt": 18000,
-    "badge": "Туслах",
+    "badge": "Цацруулагч",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/bb7aea4c-3aee-4ba4-a851-db7f60014a40.jpg",
     "galleryUrls": [
       "https://cdn.zochil.shop/bb7aea4c-3aee-4ba4-a851-db7f60014a40.jpg"
     ],
-    "shortDescription": "Бусад туслах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Цацруулагч, тууз, гэрэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Бусад туслах хэрэгсэл",
+      "Ангилал: Цацруулагч, тууз, гэрэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -5521,18 +6245,22 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-356849",
     "name": "Аюултай 200метр тууз",
     "brand": "safetyPT",
-    "series": "Бусад туслах хэрэгсэл",
-    "categoryId": "accessories",
+    "series": "Цацруулагч, тууз, гэрэл",
+    "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights",
+      "accessories"
+    ],
     "priceMnt": 18000,
-    "badge": "Туслах",
+    "badge": "Цацруулагч",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/5decea1c-97a9-4ac4-95cc-beb359b34bd7.jpg",
     "galleryUrls": [
       "https://cdn.zochil.shop/5decea1c-97a9-4ac4-95cc-beb359b34bd7.jpg"
     ],
-    "shortDescription": "Бусад туслах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Цацруулагч, тууз, гэрэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Бусад туслах хэрэгсэл",
+      "Ангилал: Цацруулагч, тууз, гэрэл",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -5545,6 +6273,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 17000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5569,6 +6300,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 17000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5591,10 +6325,14 @@ export const PRODUCTS: Product[] = [
     "sku": "SPT-356842",
     "name": "EXIT фосфортой тэмдэг",
     "brand": "safetyPT",
-    "series": "Бусад туслах хэрэгсэл",
-    "categoryId": "accessories",
+    "series": "Гал унтраах анхан шатны багаж",
+    "categoryId": "fire-safety",
+    "categoryIds": [
+      "fire-safety",
+      "accessories"
+    ],
     "priceMnt": 4000,
-    "badge": "Туслах",
+    "badge": "Гал унтраах",
     "featured": false,
     "imageUrl": "https://cdn.zochil.shop/7f796884-a08d-488b-b0ff-eacfcd2d294e.jpg",
     "galleryUrls": [
@@ -5603,9 +6341,9 @@ export const PRODUCTS: Product[] = [
       "https://cdn.zochil.shop/0dca8367-9587-47e7-a826-9b11bdf742d1.jpg",
       "https://cdn.zochil.shop/84a18b9f-669f-4b7e-be58-b624a62b7bbb.jpg"
     ],
-    "shortDescription": "Бусад туслах хэрэгсэл — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
+    "shortDescription": "Гал унтраах анхан шатны багаж — safetyPT ХАБЭА-н төрөлжсөн дэлгүүрийн чанартай бүтээгдэхүүн.",
     "specs": [
-      "Ангилал: Бусад туслах хэрэгсэл",
+      "Ангилал: Гал унтраах анхан шатны багаж",
       "Брэнд: safetyPT",
       "Үлдэгдэл: Бэлэн",
       "Албан ёсны чанарын баталгаа · eBarimt"
@@ -5618,6 +6356,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 3000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5643,6 +6384,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 5000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5668,6 +6412,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 3500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5690,6 +6437,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 11000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5713,6 +6463,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5736,6 +6489,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Амьсгалын замыг хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 10000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5759,6 +6515,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 5500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5782,6 +6541,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 9000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5806,6 +6568,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 8000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5829,6 +6594,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 5000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5853,6 +6621,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 7500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5877,6 +6648,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гагнуурчны хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 10000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5900,6 +6674,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гагнуурчны хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 23000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5923,6 +6700,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Ажлын хантааз",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 3500,
     "badge": "Ажлын хувцас",
     "featured": false,
@@ -5946,6 +6726,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 1500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -5969,6 +6752,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 12000,
     "badge": "Туслах",
     "featured": false,
@@ -5992,6 +6778,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Бусад туслах хэрэгсэл",
     "categoryId": "accessories",
+    "categoryIds": [
+      "accessories"
+    ],
     "priceMnt": 7000,
     "badge": "Туслах",
     "featured": false,
@@ -6015,6 +6804,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 4500,
     "badge": "Цацруулагч",
     "featured": false,
@@ -6037,6 +6829,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Цацруулагч, тууз, гэрэл",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights"
+    ],
     "priceMnt": 4700,
     "badge": "Цацруулагч",
     "featured": false,
@@ -6059,6 +6854,10 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Ажлын хантааз",
     "categoryId": "reflective-lights",
+    "categoryIds": [
+      "reflective-lights",
+      "workwear"
+    ],
     "priceMnt": 7500,
     "badge": "Цацруулагч",
     "featured": false,
@@ -6081,6 +6880,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Толгой хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 5000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -6105,6 +6907,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 550,
     "badge": "ХАБЭА",
     "featured": false,
@@ -6128,6 +6933,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Сонсгол хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 950,
     "badge": "ХАБЭА",
     "featured": false,
@@ -6151,6 +6959,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 3500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -6173,6 +6984,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Нүд хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 1500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -6196,6 +7010,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гагнуурчны хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 7500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -6218,6 +7035,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 8500,
     "badge": "ХАБЭА",
     "featured": false,
@@ -6240,6 +7060,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Гар хамгаалах хэрэгсэл",
     "categoryId": "ppe",
+    "categoryIds": [
+      "ppe"
+    ],
     "priceMnt": 14000,
     "badge": "ХАБЭА",
     "featured": false,
@@ -6262,6 +7085,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Ажлын хантааз",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 7500,
     "badge": "Ажлын хувцас",
     "featured": false,
@@ -6285,6 +7111,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Ажлын хантааз",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 5500,
     "badge": "Ажлын хувцас",
     "featured": false,
@@ -6310,6 +7139,9 @@ export const PRODUCTS: Product[] = [
     "brand": "safetyPT",
     "series": "Ажлын хантааз",
     "categoryId": "workwear",
+    "categoryIds": [
+      "workwear"
+    ],
     "priceMnt": 8000,
     "badge": "Ажлын хувцас",
     "featured": false,
